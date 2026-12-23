@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Academic project showcase: Skin Lesion Classifier Using C++, an educational rule-based OOP prototype.">
+<title>Skin Lesion Classifier | C++ Project</title>
+<style>
+:root{--ink:#182522;--muted:#66756f;--paper:#f7f8f4;--card:#fff;--line:#dfe6df;--green:#174f43;--mint:#dceee5;--lime:#c8e5a2;--gold:#e8b96c;--shadow:0 18px 50px rgba(23,49,39,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,248,244,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;letter-spacing:-.03em}.brandmark{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800}.links{display:flex;gap:22px;align-items:center}.links a{text-decoration:none;color:#50615a;font-size:13px;font-weight:650}.links a:hover{color:var(--green)}.menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}
+.hero{padding:76px 0 62px;background:radial-gradient(circle at 80% 12%,#e2efdf 0,transparent 30%),linear-gradient(135deg,#f7f8f4,#eef4ed)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 20px;max-width:720px}.hero p{color:#5d6c65;font-size:18px;max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--green);background:var(--green);color:white;border-radius:999px;padding:12px 19px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:transparent;color:var(--green)}.hero-panel{background:#173f36;color:#fff;padding:28px;border-radius:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-panel:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff22;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.panel-top{display:flex;justify-content:space-between;align-items:center;color:#b9d8c9;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.score-big{font-size:62px;font-weight:800;letter-spacing:-.06em;margin:22px 0 0}.score-big span{font-size:18px;color:#b9d8c9;letter-spacing:0}.bar{display:flex;gap:7px;margin:14px 0 20px}.bar i{height:7px;flex:1;border-radius:20px;background:#ffffff28}.bar i.on{background:var(--lime)}.panel-note{font-size:13px;color:#d0e1d8;margin:0}.disclaimer{margin-top:24px;padding:13px 16px;border:1px solid #e8d7b9;background:#fff9ee;color:#6f5124;border-radius:12px;font-size:13px}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.section-head h2{font-size:clamp(29px,4vw,42px);line-height:1.1;letter-spacing:-.045em;margin:8px 0}.section-head p{color:var(--muted);max-width:510px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #172d2310}.card .num{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.1em}.card h3{margin:10px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.feature-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-weight:800;font-size:18px;margin-bottom:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.soft{background:#edf3ed}.content-card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px}.content-card h3{margin-top:0}.content-card p,.content-card li{color:#586861}.content-card ul{padding-left:20px}.tag{display:inline-block;background:var(--mint);color:var(--green);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{border:1px solid var(--line);background:#fff;border-radius:15px;padding:18px}.step b{display:block;color:var(--green);font-size:12px;letter-spacing:.08em}.step span{font-weight:700}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:14px}th{background:#edf3ed;color:#25483b;font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border:0}.code{background:#10251f;color:#dceee5;padding:24px;border-radius:17px;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.demo{background:#173f36;color:white;border-radius:22px;padding:30px}.demo p{color:#c7d9d0}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.check{display:flex;gap:10px;align-items:flex-start;background:#ffffff0c;border:1px solid #ffffff24;border-radius:12px;padding:13px}.check input{accent-color:#c8e5a2;width:18px;height:18px;margin-top:3px}.check small{display:block;color:#b9d0c5}.result{border-top:1px solid #ffffff2b;padding-top:20px;display:flex;justify-content:space-between;gap:20px;align-items:center}.result strong{font-size:30px}.result span{color:#c4d9cf;font-size:13px}.result-pill{padding:8px 13px;border-radius:999px;background:#ffffff18;font-weight:800}.result-pill.suspicious{background:#684b2d;color:#ffe0ac}.result-pill.low{background:#285b46;color:#d6f4dc}
+.callout{border-left:4px solid var(--green);padding:16px 20px;background:#eaf1e9;border-radius:0 12px 12px 0;color:#40574c}.refs{columns:2;column-gap:40px}.refs li{break-inside:avoid;margin-bottom:12px;color:#586861;font-size:14px}.report details{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px}.report summary{cursor:pointer;font-weight:750;color:var(--green)}.report pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:620px;overflow:auto;color:#59675f;font:12px/1.55 ui-monospace,monospace}
+footer{background:#122d25;color:#d6e5dc;padding:38px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{color:#9eb7a9}
+@media(max-width:850px){.hero-grid,.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:54px}.links{display:none;position:absolute;top:74px;left:0;right:0;padding:18px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.section-head{display:block}.section-head p{margin-top:12px}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}.grid,.steps,.checks{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-panel{padding:22px}.result{align-items:flex-start;flex-direction:column}.refs{columns:1}.foot{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="brandmark">SL</span><span>Skin Lesion Classifier<br><small style="font-size:10px;color:#6b7b73;font-weight:600">C++ ACADEMIC PROJECT</small></span></a>
+<nav class="links" id="navlinks"><a href="#overview">Overview</a><a href="#abcd">ABCD Features</a><a href="#method">Methodology</a><a href="#architecture">Architecture</a><a href="#implementation">C++ Code</a><a href="#testing">Testing</a><a href="#references">References</a></nav><button class="menu" id="menu" aria-label="Toggle navigation">Menu</button></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Computer Science & Engineering · 2025–2026</div><h1>Skin Lesion<br><span style="color:#1b604d">Classifier</span> Using C++</h1><p>An educational software prototype demonstrating how four manually observed visual features can be represented, scored, and classified using object-oriented C++.</p><div class="actions"><a class="btn" href="#demo">Explore the demo ↓</a><a class="btn secondary" href="Skin_Lesion_Classifier_ANBUPRIYAN_BP_final.pdf" download>Download project report ↗</a></div><div class="disclaimer"><b>Academic disclaimer:</b> This project is an educational prototype, not a medical device. It is not clinically validated and must never be used to diagnose a skin condition.</div></div>
+<div class="hero-panel"><div class="panel-top"><span>Project model</span><span>OOP / C++</span></div><div class="score-big">0–4 <span>feature score</span></div><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></div><p class="panel-note">Four binary indicators · One transparent threshold · Deterministic output</p><div style="margin-top:27px;border-top:1px solid #ffffff2b;padding-top:17px;display:flex;justify-content:space-between"><span style="color:#b9d8c9;font-size:12px">CLASSIFICATION RULE</span><b>Score ≥ 3 → Suspicious*</b></div><small style="color:#a9c5b7">*Educational program label only</small></div></div></section>
+<section id="overview"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Project overview</div><h2>From observation to structured logic.</h2></div><p>The report presents a console-based C++ application for first-year engineering students. Its purpose is to demonstrate OOP, encapsulation, arithmetic aggregation, and conditional decision-making—not clinical diagnosis.</p></div>
+<div class="grid"><article class="card"><div class="feature-icon">01</div><div class="num">PROJECT TITLE</div><h3>Skin Lesion Classifier</h3><p>Educational software prototype developed using object-oriented C++ programming.</p></article><article class="card"><div class="feature-icon">C++</div><div class="num">IMPLEMENTATION</div><h3>Console application</h3><p>Uses standard input/output, integer variables, class methods, and if-else logic.</p></article><article class="card"><div class="feature-icon">4</div><div class="num">INPUT FEATURES</div><h3>Binary observations</h3><p>Each feature is entered as 0 (absent) or 1 (present).</p></article><article class="card"><div class="feature-icon">O(1)</div><div class="num">ALGORITHM</div><h3>Constant-time scoring</h3><p>Four values are added and checked against a threshold.</p></article></div>
+<div class="two" style="margin-top:22px"><div class="content-card"><span class="tag">Project details</span><h3 style="margin-top:14px">Academic information</h3><p><b>Student:</b> ANBUPRIYAN B P<br><b>Register number:</b> 711526BCS022<br><b>Class / Section:</b> B.E CSE – E<br><b>Department:</b> Computer Science and Engineering<br><b>Institution:</b> Kalaignarkarunanidhi Institute of Technology<br><b>Academic year:</b> 2025–2026</p></div><div class="content-card"><span class="tag">Abstract</span><h3 style="margin-top:14px">A simple, repeatable checklist</h3><p>The program converts four visual observations into a score from zero to four. A score of zero to two is labelled <b>Low Risk</b> by the program, while three or four is labelled <b>Suspicious</b>. The prototype does not inspect photographs, consider medical history, or claim medical accuracy. A qualified doctor is required to diagnose a skin condition.</p></div></div></div></section>
+<section class="soft" id="abcd"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / Feature framework</div><h2>The four ABCD indicators.</h2></div><p>The project adapts four visual characteristics into binary computational inputs. The descriptions below reflect the report's educational feature model.</p></div>
+<div class="grid"><article class="card"><div class="feature-icon">A</div><h3>Asymmetry</h3><p>Whether the two halves of a lesion look different when an imaginary line is drawn through its centre.</p></article><article class="card"><div class="feature-icon">B</div><h3>Border irregularity</h3><p>Whether the edges appear ragged, notched, scalloped, blurred, or poorly defined.</p></article><article class="card"><div class="feature-icon">C</div><h3>Colour variation</h3><p>Whether multiple shades or heterogeneous colours appear within one lesion.</p></article><article class="card"><div class="feature-icon">D</div><h3>Diameter</h3><p>Whether the lesion is wider than 6 millimeters.</p></article></div>
+<div class="callout" style="margin-top:22px"><b>Important context:</b> The report also mentions evolution—changes in size, shape, colour, elevation, or symptoms over time—as a factor clinicians monitor. Evolution is not one of the four inputs used by this C++ prototype.</div></div></section>
+<section id="method"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Proposed system & methodology</div><h2>How the prototype works.</h2></div><p>The system follows a sequential workflow from user input to an educational output message.</p></div>
+<div class="steps"><div class="step"><b>01 · INPUT</b><span>Display welcome banner and prompts</span></div><div class="step"><b>02 · FEATURE ENTRY</b><span>Read four binary feature values</span></div><div class="step"><b>03 · VALIDATION</b><span>Expect values of 0 or 1</span></div><div class="step"><b>04 · SCORING</b><span>Add the four feature flags</span></div><div class="step"><b>05 · CLASSIFICATION</b><span>Check whether score is at least 3</span></div><div class="step"><b>06 · RESULT</b><span>Display category and guidance message</span></div></div>
+<h3 style="margin:38px 0 14px">Nine-stage development methodology</h3><div class="steps"><div class="step"><b>01</b><span>Requirement analysis</span></div><div class="step"><b>02</b><span>Feature identification</span></div><div class="step"><b>03</b><span>Input collection</span></div><div class="step"><b>04</b><span>Input validation</span></div><div class="step"><b>05</b><span>Risk-score calculation</span></div><div class="step"><b>06</b><span>Classification</span></div><div class="step"><b>07</b><span>Result generation</span></div><div class="step"><b>08</b><span>Testing</span></div><div class="step"><b>09</b><span>Performance evaluation</span></div></div></div></section>
+<section class="soft" id="architecture"><div class="wrap"><div class="section-head"><div><div class="eyebrow">04 / System design</div><h2>One class. Clear responsibilities.</h2></div><p>The architecture encapsulates the four lesion feature values and the functions that collect, calculate, and classify them.</p></div>
+<div class="two"><div class="content-card"><h3>Data flow</h3><div class="steps" style="grid-template-columns:1fr 1fr"><div class="step"><b>USER</b><span>Starts interaction</span></div><div class="step"><b>INPUT INTERFACE</b><span><code>getInput()</code></span></div><div class="step"><b>FEATURE DATA</b><span>Four private integers</span></div><div class="step"><b>VALIDATION</b><span>Binary values</span></div><div class="step"><b>CLASSIFICATION ENGINE</b><span><code>calculateScore()</code></span></div><div class="step"><b>DECISION MODULE</b><span><code>classify()</code></span></div><div class="step"><b>RESULT</b><span>Score and label</span></div><div class="step"><b>RECOMMENDATION</b><span>Educational message</span></div></div></div><div class="content-card"><h3>Class responsibilities</h3><ul><li><b>Private data:</b> asymmetry, borderIrregularity, colourVariation, diameter.</li><li><b>getInput():</b> collects the four values from the console.</li><li><b>calculateScore():</b> returns their sum.</li><li><b>classify():</b> evaluates the threshold and displays the result.</li><li><b>main():</b> creates an object and calls the class methods.</li></ul><p class="callout">The report describes a modular, layered data-flow pattern encapsulated in <code>SkinLesionClassifier</code>.</p></div></div></div></section>
+<section id="demo"><div class="wrap"><div class="section-head"><div><div class="eyebrow">05 / Interactive illustration</div><h2>Try the scoring logic.</h2></div><p>This small browser demonstration mirrors the report's four binary inputs and threshold rule. It is not a health assessment.</p></div>
+<div class="demo"><span class="tag" style="background:#dceee5;color:#174f43">Educational demonstration only</span><h3 style="font-size:25px;margin:16px 0 5px">Feature input</h3><p>Select whether each feature is present in the example. The score updates automatically.</p>
+<div class="checks"><label class="check"><input type="checkbox" class="feature"><span><b>Asymmetry</b><small>Uneven shape across the centre</small></span></label><label class="check"><input type="checkbox" class="feature"><span><b>Border irregularity</b><small>Ragged or unclear edges</small></span></label><label class="check"><input type="checkbox" class="feature"><span><b>Colour variation</b><small>Mixed colours within the spot</small></span></label><label class="check"><input type="checkbox" class="feature"><span><b>Diameter &gt; 6 mm</b><small>Wider than six millimeters</small></span></label></div>
+<div class="result"><div><span>PROGRAM SCORE</span><br><strong id="score">0 / 4</strong></div><div><span>PROGRAM LABEL</span><br><b class="result-pill low" id="label">LOW RISK</b></div></div>
+<p id="advice" style="margin:15px 0 0">The report's educational rule suggests routine monitoring for scores from 0 to 2. This is not a medical recommendation.</p>
+<button class="btn secondary" id="reset" style="margin-top:18px;border-color:#b8d5c6;color:#e4f4eb">Reset inputs</button></div>
+<div class="callout" style="margin-top:18px">A low program score does not rule out a medical condition. Do not use this demonstration to decide whether a lesion needs care. For concerns or changing skin spots, seek advice from a qualified healthcare professional.</div></div></section>
+<section id="implementation" class="soft"><div class="wrap"><div class="section-head"><div><div class="eyebrow">06 / C++ implementation</div><h2>The core program.</h2></div><p>The code below follows the implementation shown in the project report: a class, four private integers, input and scoring methods, and an if-else classification.</p></div>
+<pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+class SkinLesionClassifier {
+private:
+    int asymmetry;
+    int borderIrregularity;
+    int colourVariation;
+    int diameter;
+
+public:
+    void getInput() {
+        cout &lt;&lt; "\\nEnter Asymmetry (0/1): ";
+        cin &gt;&gt; asymmetry;
+
+        cout &lt;&lt; "Enter Border Irregularity (0/1): ";
+        cin &gt;&gt; borderIrregularity;
+
+        cout &lt;&lt; "Enter Colour Variation (0/1): ";
+        cin &gt;&gt; colourVariation;
+
+        cout &lt;&lt; "Enter Diameter &gt; 6mm (0/1): ";
+        cin &gt;&gt; diameter;
+    }
+
+    int calculateScore() {
+        return asymmetry + borderIrregularity
+             + colourVariation + diameter;
+    }
+
+    void classify() {
+        int score = calculateScore();
+
+        cout &lt;&lt; "\\n====================================\\n";
+        cout &lt;&lt; "       SKIN LESION RESULT\\n";
+        cout &lt;&lt; "====================================\\n";
+        cout &lt;&lt; "Risk Score : " &lt;&lt; score &lt;&lt; " / 4\\n";
+
+        if (score &gt;= 3) {
+            cout &lt;&lt; "Classification : SUSPICIOUS\\n";
+            cout &lt;&lt; "Action : Medical evaluation recommended.\\n";
+        } else {
+            cout &lt;&lt; "Classification : LOW RISK\\n";
+            cout &lt;&lt; "Action : Continue regular monitoring.\\n";
+        }
+        cout &lt;&lt; "====================================\\n";
+    }
+};
+
+int main() {
+    SkinLesionClassifier obj;
+    obj.getInput();
+    obj.classify();
+    return 0;
+}</code></pre>
+<p style="color:#64746c;font-size:13px">The source report's implementation is reproduced as an educational example. The report's described input constraints are 0 or 1; the displayed source code does not include explicit validation loops.</p></div></section>
+<section id="testing"><div class="wrap"><div class="section-head"><div><div class="eyebrow">07 / Testing and results</div><h2>Boundary cases verified.</h2></div><p>Black-box tests in the report check the minimum score, upper Low Risk boundary, lower Suspicious boundary, and maximum score.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Test case</th><th>Asymmetry</th><th>Border</th><th>Colour</th><th>Diameter</th><th>Score</th><th>Program output</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0 / 4</td><td>Low Risk</td></tr><tr><td>2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>2 / 4</td><td>Low Risk</td></tr><tr><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td>3 / 4</td><td>Suspicious</td></tr><tr><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td>4 / 4</td><td>Suspicious</td></tr></tbody></table></div>
+<div class="two" style="margin-top:22px"><div class="content-card"><h3>Verification summary</h3><p>The program correctly sums the four binary values and changes its program label at the threshold: score 2 is Low Risk and score 3 is Suspicious. These tests verify software logic only; they do not establish clinical or medical diagnostic accuracy.</p></div><div class="content-card"><h3>System requirements</h3><ul><li>Standard desktop or notebook computer</li><li>Intel Core i3 / AMD Ryzen 3 or equivalent</li><li>Minimum 2 GB RAM; 4 GB or higher recommended</li><li>At least 500 MB free storage</li><li>Windows 10/11, Ubuntu/Linux, or macOS</li><li>GCC, Clang, or MSVC supporting ISO C++11 or later</li><li>VS Code, Code::Blocks, Dev-C++, CLion, or terminal editor</li></ul></div></div></div></section>
+<section class="soft" id="scope"><div class="wrap"><div class="section-head"><div><div class="eyebrow">08 / Evaluation</div><h2>Strengths, boundaries, next steps.</h2></div><p>The report distinguishes the prototype's educational value from the requirements of real clinical systems.</p></div>
+<div class="two"><div class="content-card"><h3>Advantages</h3><ul><li>Compact, readable object-oriented implementation.</li><li>Near-instantaneous execution on minimal hardware.</li><li>Deterministic outputs for identical inputs.</li><li>Easy to trace, modify, and extend for student learning.</li></ul><h3>Applications</h3><ul><li>Introductory CSE laboratory coursework.</li><li>Healthcare technology demonstrations.</li><li>Feature-vector and threshold-classifier workshops.</li><li>Preliminary screening-support workflow studies.</li></ul></div><div class="content-card"><h3>Limitations</h3><ul><li>Does not analyze skin photographs or dermatoscopic images.</li><li>Uses only four simplified manually entered features.</li><li>Does not consider lesion evolution, age, medical history, or histopathology.</li><li>Depends on the user's observations.</li><li>Not medically validated; cannot diagnose or replace a dermatologist.</li></ul><h3>Future works</h3><ul><li>Computer vision and image preprocessing.</li><li>CNN models trained on larger, clinically curated datasets.</li><li>Data augmentation and evaluation across diverse skin tones and lighting.</li><li>Mobile/web deployment, multilingual UI, and cloud hosting.</li><li>Explainable AI saliency maps and rigorous clinical validation.</li></ul></div></div></div></section>
+<section id="conclusion"><div class="wrap"><div class="section-head"><div><div class="eyebrow">09 / Conclusion</div><h2>A learning prototype, not a diagnosis.</h2></div></div><div class="content-card"><p>The project demonstrates how foundational Object-Oriented Programming principles can model a structured, feature-based preliminary checklist. Four indicators are encapsulated in a C++ class and transformed into a deterministic score from zero to four. System design, flowchart modeling, implementation, and boundary testing demonstrate a fast and straightforward program for standard computing hardware.</p><p>Its educational value lies in connecting class design, encapsulation, arithmetic aggregation, and conditional logic to a healthcare informatics scenario. Any suspicious or changing skin spot should be evaluated by a qualified healthcare professional; this prototype cannot provide that evaluation.</p></div></div></section>
+<section id="references" class="soft"><div class="wrap"><div class="section-head"><div><div class="eyebrow">10 / References</div><h2>Sources cited in the report.</h2></div><p>The following references are reproduced from the uploaded project report.</p></div><ol class="refs"><li>Esteva, A. et al. (2017). “Dermatologist-Level Classification of Skin Cancer with Deep Neural Networks.” <i>Nature</i>, 542, 115–118.</li><li>Tschandl, P., Rosendahl, C., &amp; Kittler, H. (2018). “The HAM10000 Dataset: A Large Collection of Multi-Source Dermatoscopic Images of Common Pigmented Skin Lesions.” <i>Scientific Data</i>, 5, 180161.</li><li>Litjens, G. et al. (2017). “A Survey on Deep Learning in Medical Image Analysis.” <i>Medical Image Analysis</i>, 42, 60–88.</li><li>He, K. et al. (2016). “Deep Residual Learning for Image Recognition.” <i>CVPR</i>, 770–778.</li><li>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). “U-Net: Convolutional Networks for Biomedical Image Segmentation.” <i>MICCAI</i>, LNCS 9351, 234–241.</li><li>Codella, N. C. F. et al. (2018). “Skin Lesion Analysis Toward Melanoma Detection: A Challenge at the 2017 ISBI.” <i>IEEE International Symposium on Biomedical Imaging</i>, 168–172.</li><li>World Health Organization (WHO). <i>Skin Cancer and Melanoma – General Health and Cancer Information.</i> Geneva: WHO Public Health Resources.</li></ol></div></section>
+<section class="report"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Appendix / Original source</div><h2>Full extracted report text.</h2></div><p>For completeness, the extracted text from the uploaded 22-page PDF is included below. Page layout and embedded figures are preserved in the downloadable original PDF.</p></div><details><summary>Open full report text transcript</summary><pre>SKIN LESION CLASSIFIER USING C++
+
+                                                    A PROJECT REPORT
+              Submitted in partial fulfillment of the requirements for the award of the degree of
+
+                 BACHELOR OF TECHNOLOGY / BACHELOR OF ENGINEERING
+                                       IN
+                        COMPUTER SCIENCE AND ENGINEERING
+
+
+
+
+                   Student Name:                        ANBUPRIYAN B P
+
+                   Register Number:                     711526BCS022
+
+                   Class / Section:                     B.E CSE - E
+
+                   Department:                          Department of Computer Science and
+                                                        Engineering
+                   College Name:                        Kalaignarkarunanidhi Institute of Technology
+
+                   Academic Year:                       2025 - 2026
+
+
+
+
+                   DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+                 Educational Software Prototype Developed Using Object-Oriented C++ Programming
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+ABSTRACT
+Skin lesions are localized spots, growths, or patches on the skin that look noticeably different from the
+surrounding healthy area. Most skin spots we see in everyday life turn out to be harmless, yet some
+unusual changes can point to skin conditions that deserve timely medical attention. Catching
+worrisome changes early helps people get checked sooner rather than putting off a doctor&#x27;s visit. Even
+so, everyday visual checking is easy to get wrong or rush through—it takes time, two people can look
+at the same spot and judge it differently, and seeing a skin specialist is not always quick or convenient,
+especially outside major cities.
+In computing and health records, simple rule-based tools can help organize everyday observations into
+a clear, repeatable check. This project, Skin Lesion Classifier Using C++, was built as a
+straightforward console program for first-year Computer Science students to see how basic C++
+object-oriented code can turn a few visual observations into a structured decision. Instead of
+pretending to act like a clinic, the program groups the lesion details and scoring steps inside one clear
+C++ class so the logic is easy to follow and test.
+When the program runs, it asks the user to enter a 0 or 1 for four basic visual signs borrowed from the
+familiar ABCD guide: whether the shape is uneven across its center (asymmetry), whether the edges
+look ragged or unclear (border irregularity), whether the spot shows mixed colours (colour variation),
+and whether it is wider than six millimeters (diameter). Each &quot;yes&quot; (1) adds one point to a total score
+out of four. A total from zero to two marks the entry as Low Risk and suggests keeping an eye on it
+over time, while three or four marks it as Suspicious and advises getting a doctor&#x27;s opinion.
+Because it only uses plain numbers and terminal prompts, the C++ prototype runs almost instantly on
+a basic computer and gives the exact same result for the exact same inputs. At the same time, it has
+clear limits: it does not look at real photos, does not ask about medical history, and has never been
+tested as a medical tool. In the future, students could build on this idea with image tools, neural
+networks, and proper medical datasets, while remembering that only a qualified doctor can properly
+diagnose a skin condition.
+TABLE OF CONTENTS
+  Section            Title                                                                    Page No.
+  —                  Title Page                                                                      1
+  —                  Abstract                                                                        2
+  —                  Table of Contents                                                               3
+  1                  Introduction                                                                    4
+  2                  Background of Skin Lesions                                                      5
+  3                  Problem Statement                                                               6
+
+Skin Lesion Classifier Using C++ — Project Report
+  Section            Title                                                                   Page No.
+  4                  Objectives                                                                     7
+  5                  Existing System                                                                8
+  6                  Limitations of Existing System                                                 9
+  7                  Proposed System                                                               10
+  8                  System Requirements                                                           11
+  9                  Methodology                                                                   12
+  10                 System Design and Architecture                                                13
+  11                 Algorithm and Flowchart                                                       14
+  12                 C++ Implementation                                                            15
+  13                 Implementation Explanation                                                    16
+  14                 Testing and Results                                                           17
+  15                 Advantages, Applications, Limitations and Future Works                        18
+  16                 Conclusion                                                                    19
+  17                 References                                                                    19
+
+   Academic Disclaimer: The Skin Lesion Classifier Using C++ documented in this report is an
+   educational software prototype created to demonstrate Object-Oriented Programming and structured
+   decision-making concepts. It is not a medical device and must never be used for clinical diagnosis.
+
+1. INTRODUCTION
+Human skin covers the entire body and acts as our first line of defense against heat, sunlight, germs,
+and minor scrapes. Because skin is out in the open every day, small marks, bumps, or colour shifts
+show up fairly often. In plain terms, a skin lesion is simply any patch or growth on the skin that stands
+out from the normal skin around it. Some look like flat tan patches or tiny raised bumps, while others
+look scaly, firm, uneven, or slightly darker than nearby skin.
+Most skin spots are harmless, so finding one does not automatically mean something serious is wrong.
+Still, paying attention to new or changing spots matters a lot in preventive care. Certain skin problems
+start out looking subtle—perhaps a mole becomes lopsided, its edge turns jagged, or its colour looks
+patchy—and noticing those shifts early makes it much easier to ask a doctor about them before things
+progress (World Health Organization).
+
+
+Skin Lesion Classifier Using C++ — Project Report
+Computers are increasingly used in healthcare to organize records, support screening workflows, and
+help people review structured information consistently. In research labs, computer programs and deep
+learning models have been studied on large sets of magnified skin images to recognize visual patterns
+(Esteva et al., 2017). While full-scale medical image systems require specialized cameras, training
+data, and powerful computers, smaller programs can still demonstrate how structured decision rules
+work under the hood.
+Writing a Skin Lesion Classifier Using C++ is a practical way for first-year engineering students to
+connect classroom coding with a real-world theme. Using classes, private variables, simple addition,
+and if-else checks, the program turns four straightforward visual questions into a clear risk score
+and a sensible next step. It keeps the focus on clean programming and clear logic rather than complex
+math or heavy software.
+This report covers how the console prototype was planned, written in C++, and tested across sample
+inputs. It is strictly an educational exercise meant to help organize basic preliminary checks—it
+cannot diagnose skin conditions and never takes the place of a real dermatologist.
+2. BACKGROUND OF SKIN LESIONS
+A skin lesion is defined clinically as any localized region of the epidermis or dermis that differs in
+colour, elevation, contour, or surface consistency from adjacent normal skin. Dermatologists broadly
+categorize skin lesions into primary lesions, which arise directly from underlying pathological or
+physiological processes (such as macules, papules, nodules, and plaques), and secondary lesions,
+which develop as a consequence of external trauma, scratching, infection, or natural evolution of a
+primary lesion (such as crusts, ulcers, scales, and scars).
+From a clinical risk perspective, skin lesions are generally distinguished as either benign or potentially
+serious. Benign lesions—including common melanocytic nevi (moles), freckles (ephelides),
+seborrheic keratoses, and dermatofibromas—exhibit stable cellular growth and pose no systemic
+threat to health. Conversely, potentially serious lesions, such as dysplastic nevi, basal cell carcinoma,
+squamous cell carcinoma, and cutaneous melanoma, involve abnormal cellular proliferation that
+requires timely medical biopsy and specialist management. Because benign and early-stage atypical
+lesions can sometimes appear superficially similar to the untrained eye, structured visual inspection
+criteria were established to help observers identify warning signs.
+In dermatological education, the ABCD mnemonic is widely used to summarize four primary visual
+characteristics evaluated during preliminary skin inspection:
+    Asymmetry (A): Healthy benign moles typically exhibit bilateral symmetry, meaning that if an
+    imaginary line is drawn through the center of the lesion, both halves mirror each other closely in
+    shape and contour. Asymmetry occurs when one half of the lesion does not match the other half.
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+    Border Irregularity (B): Benign lesions usually display smooth, crisp, and well-defined edges
+    that separate the pigmented area clearly from surrounding normal skin. Border irregularity is
+    characterized by ragged, notched, scalloped, blurred, or poorly defined margins.
+    Colour Variation (C): A uniform lesion generally maintains a single, consistent shade of tan,
+    brown, or pink throughout its surface. Colour variation refers to the presence of multiple
+    heterogeneous shades—such as varying tones of light brown, dark brown, black, red, white, or
+    bluish-grey—within a single lesion.
+    Diameter (D): While small lesions can occasionally be atypical, lesions measuring greater than 6
+    millimeters across (roughly the diameter of a standard pencil eraser) warrant closer visual scrutiny
+    compared to smaller, stable spots.
+In addition to these four static attributes, clinicians also monitor evolution—any noticeable change in
+a lesion&#x27;s size, shape, colour, elevation, or symptoms such as itching or bleeding over time—and
+emphasize that definitive diagnosis requires professional examination using specialized optical
+instruments and histopathological testing. For the purposes of this first-year Computer Science
+Engineering project, the four static ABCD indicators are converted into discrete binary computational
+features (0 for absent, 1 for present) solely to illustrate structured rule-based classification in C++.
+3. PROBLEM STATEMENT
+Preliminary assessment of suspicious skin lesions presents several practical challenges in both public
+health awareness and introductory biomedical software modeling. First, manual visual examination of
+skin lesions requires careful, methodical inspection of multiple morphological traits simultaneously.
+When individuals or primary healthcare workers perform visual checks without a structured checklist,
+important visual indicators—such as subtle border irregularity or multi-tone pigmentation—may be
+overlooked or evaluated inconsistently, making manual inspection time-consuming and prone to
+human oversight.
+Second, the availability of trained dermatology specialists is unevenly distributed across geographic
+regions. In many rural, semi-urban, and remote communities, patients face long travel distances and
+extended waiting periods before gaining access to specialist dermatological clinics. Even in urban
+healthcare centers, high patient volumes and large repositories of clinical screening cases can place
+considerable workload pressure on medical practitioners, underscoring the value of structured
+preliminary screening-support concepts.
+Third, purely subjective visual interpretation naturally varies from one observer to another. Two non-
+specialist observers inspecting the same skin spot may arrive at different informal conclusions
+regarding whether the spot appears concerning, simply because their observations are not organized
+into standardized, measurable criteria. Without a consistent mechanism to record observable attributes
+and apply a uniform decision threshold, preliminary screening remains unstructured and difficult to
+reproduce.
+
+Skin Lesion Classifier Using C++ — Project Report
+From a software engineering and educational perspective, first-year Computer Science Engineering
+students often study programming syntax in isolation without seeing how object-oriented design
+solves structured real-world decision problems. There is a clear pedagogical need for a simple,
+transparent computational prototype that demonstrates how qualitative visual observations can be
+translated into standardized numeric input values, processed deterministically through an arithmetic
+scoring model, and mapped to an unambiguous preliminary output category.
+   Formal Problem Statement
+   To design and develop an object-oriented C++ console application—titled Skin Lesion Classifier
+   Using C++—that accepts standardized binary inputs representing four key morphological
+   characteristics of a skin lesion (asymmetry, border irregularity, colour variation, and diameter
+   exceeding 6 mm), computes a deterministic cumulative risk score, and generates a consistent
+   preliminary classification (Low Risk or Suspicious) along with an appropriate educational
+   guidance message, while explicitly clarifying that the software serves purely as an academic
+   prototype rather than a clinical diagnostic instrument.
+
+4. OBJECTIVES
+The primary goal of this project is to build a structured, reliable, and easily understandable
+educational prototype in C++ that models preliminary feature-based classification of skin lesions. To
+achieve this goal systematically, ten specific technical and educational objectives have been
+established:
+ 1. Develop a C++-Based Skin Lesion Classifier: Construct a complete, self-contained C++ program
+    using Object-Oriented Programming (OOP) principles that models a skin lesion evaluation unit
+    within a well-structured class definition. This ensures modularity, maintainability, and clean
+    separation of data and behavior.
+ 2. Accept Lesion Characteristics as Input: Provide clear, interactive console prompts enabling the
+    user to enter binary values (0 or 1) corresponding to four observable morphological
+    characteristics: asymmetry, border irregularity, colour variation, and diameter greater than 6
+    millimeters.
+ 3. Process the Input Features: Store the captured user inputs safely inside private class data
+    members so that the internal state of each patient record is encapsulated and protected from
+    unintended external modification during execution.
+ 4. Calculate a Risk Score: Implement a dedicated member function that aggregates the four binary
+    feature flags into a single numerical risk score ranging from 0 to 4, providing an objective
+    summary of observed morphological indicators.
+ 5. Classify the Lesion into Low-Risk or Suspicious Categories: Apply a deterministic conditional
+    threshold rule in which a total risk score of 3 or higher categorizes the entry as Suspicious, while a
+    score of 0 to 2 categorizes the entry as Low Risk.
+
+Skin Lesion Classifier Using C++ — Project Report
+ 6. Display the Classification Result: Present a neatly formatted summary report on the console
+    screen showing the computed risk score out of four, the assigned classification label, and an
+    actionable guidance statement encouraging either routine monitoring or professional medical
+    evaluation.
+ 7. Provide a Simple User-Friendly Interface: Design a clean, text-based terminal interface with
+    clear visual dividers and unambiguous input instructions so that any student or evaluator can
+    operate the software without specialized training.
+ 8. Demonstrate Decision-Making Using C++: Illustrate practical applications of core C++ language
+    constructs—including classes, access specifiers, member functions, arithmetic operators, and if-
+    else conditional statements—in solving a structured classification problem.
+ 9. Reduce Complexity in Preliminary Assessment: Simplify multi-attribute visual observation into
+    an organized, four-step numerical checklist that eliminates guesswork and ensures identical outputs
+    for identical input combinations.
+10. Provide a Foundation for Future AI/Image-Based Classification: Establish a modular software
+    architecture that can later be extended with file handling, automated image feature extraction, and
+    machine learning inference engines in advanced coursework.
+5. EXISTING SYSTEM
+In clinical dermatology and biomedical research, several established methodologies are currently
+employed to examine, document, and classify skin lesions. Understanding these existing systems
+provides essential context for appreciating both clinical best practices and the educational role of a
+simplified C++ prototype.
+Manual Visual Examination and Specialist Consultation: The foundational method of skin
+evaluation is unaided visual inspection conducted by a general physician or a board-certified
+dermatologist. During a clinical visit, the specialist inspects the skin surface under bright illumination,
+palpates the lesion to assess texture and elevation, and reviews the patient&#x27;s medical and family
+history. Clinicians routinely apply structured visual heuristics such as the ABCD checklist and the
+&quot;ugly duckling&quot; sign (identifying a mole that looks markedly different from surrounding moles) to
+decide whether further investigation is warranted.
+Dermoscopy (Epiluminescence Microscopy): To overcome the limitations of surface reflection on
+the skin, dermatologists utilize a handheld optical device called a dermatoscope. Dermoscopy
+combines high-magnification optics with polarized or fluid-immersion lighting, allowing clinicians to
+visualize subsurface pigment networks, vascular structures, and globules in the epidermis and
+superficial dermis that are invisible to the naked eye. Diagnostic algorithms such as the Menzies
+method, the 7-point checklist, and the ABCD rule of dermoscopy are applied to these magnified
+views.
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+Traditional Computer-Aided Diagnosis (CAD) and Rule-Based Systems: Early computational
+approaches to skin lesion analysis focused on traditional image processing and rule-based expert
+systems. In these workflows, a digital dermatoscopic image undergoes preprocessing (hair removal
+and illumination correction), lesion border segmentation (Ronneberger et al., 2015), and mathematical
+extraction of handcrafted features describing asymmetry, border jaggedness, colour histograms, and
+texture. Classical machine learning classifiers—such as Support Vector Machines (SVMs), Decision
+Trees, and k-Nearest Neighbors (k-NN)—then map these extracted numerical features to diagnostic
+categories.
+Modern Deep Learning and Image-Based Approaches: Contemporary research systems leverage
+Deep Convolutional Neural Networks (CNNs) and residual learning architectures (He et al., 2016)
+trained on large multi-source datasets such as HAM10000 (Tschandl et al., 2018) and ISIC challenge
+archives (Codella et al., 2018). While existing clinical and AI-driven systems offer high analytical
+capability, they require specialized optical hardware, curated datasets, and substantial computing
+infrastructure—creating a clear need for an accessible, zero-overhead educational tool that introduces
+classification logic to beginners.
+6. LIMITATIONS OF EXISTING SYSTEM
+Although existing clinical methods and advanced computer-aided diagnostic frameworks play an
+indispensable role in dermatological healthcare, each approach encounters notable operational,
+technical, and accessibility constraints. Analyzing these limitations clarifies why simplified
+educational models remain valuable for academic instruction while highlighting the boundaries of
+computational tools.
+Clinical and Operational Constraints: Traditional visual screening and dermoscopy depend heavily
+on the availability of highly trained dermatologists. In many developing regions and rural areas, the
+ratio of dermatologists to the general population is extremely low, creating accessibility barriers and
+prolonged appointment delays. Furthermore, unaided visual inspection is inherently time-consuming
+when screening large populations and remains susceptible to inter-observer variability, wherein
+different practitioners may interpret borderline morphological features differently. High-grade digital
+dermatoscopes and confocal microscopy equipment also involve significant financial cost, limiting
+their deployment in primary care clinics and educational institutions.
+Technical Constraints in Automated Image-Based Systems: Advanced machine learning and deep
+learning models (Litjens et al., 2017) face substantial technical challenges when deployed outside
+controlled laboratory environments. Automated classification accuracy can degrade significantly due
+to inconsistent image resolution, uneven ambient lighting, specular glare, motion blur, or occlusions
+caused by body hair and ruler markings. Additionally, many historical datasets under-represent darker
+skin phototypes, raising concerns regarding algorithmic bias and generalizability across diverse
+patient populations. Managing and processing thousands of high-resolution medical images manually
+also demands considerable storage and computational resources.
+
+Skin Lesion Classifier Using C++ — Project Report
+Distinction Between Traditional Systems and the Proposed Educational Prototype: To maintain
+strict scientific integrity, it is crucial to distinguish between the limitations of existing clinical/AI
+systems and the inherent limitations of our proposed C++ project, as summarized in Table 1.
+ Dimension                        Existing Clinical / AI Systems             Proposed C++ Educational Prototype
+ Input Modality                   Requires physical patient visit,           Accepts manual binary user entries (0 or
+                                  dermatoscope, or calibrated digital        1) via console; does not process images.
+                                  photography.
+ Resource &amp; Cost                  High equipment cost, GPU compute           Runs on any basic computer with a
+                                  requirements, and specialist dependency.   standard C++ compiler at zero hardware
+                                                                             cost.
+ Decision Mechanism               Complex clinical judgment or opaque        Transparent, deterministic linear sum of
+                                  deep neural network weights.               four simplified binary indicators.
+ Clinical Validity                Medically validated tools used by          Strictly an unvalidated educational
+                                  licensed professionals for patient care.   model; cannot diagnose any medical
+                                                                             condition.
+
+7. PROPOSED SYSTEM
+To address the need for an accessible, transparent, and academically instructive software model, this
+project proposes the Skin Lesion Classifier Using C++. The proposed system is implemented as an
+interactive console application structured around Object-Oriented Programming (OOP) principles.
+Instead of processing raw pixel arrays or requiring specialized optical hardware, the prototype guides
+a user through a structured four-feature morphological assessment and applies an explicit rule-based
+scoring algorithm to produce an immediate preliminary categorization.
+System Workflow and Components: The operational pipeline of the proposed system consists of six
+sequential stages: (1) Input Interface, which displays a formatted welcome banner and prompts the
+user sequentially; (2) Feature Entry, where the user inputs binary flags for four lesion traits; (3)
+Validation, which checks that inputs conform to expected binary values; (4) Risk Score Calculation,
+which sums the active indicators; (5) Classification, which compares the score against a threshold;
+and (6) Result Display, which outputs the score, category, and recommendation message.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+                 1. INPUT                           2. FEATURE ENTRY                    3. VALIDATION
+
+
+            4. RISK SCORE                           5. CLASSIFICATION                 6. RESULT DISPLAY
+            CALCULATION
+
+
+
+                     Figure 7.1: Functional Workflow of the Proposed Skin Lesion Classifier System
+
+Simplified Feature Representation and Scoring Mechanism: The prototype evaluates four
+simplified binary features: (1) Asymmetry, (2) Border Irregularity, (3) Colour Variation, and (4)
+Diameter &gt; 6 mm. Each observed feature is assigned 1 point if present and 0 points if absent, yielding
+a cumulative score between 0 and 4. A score of 0–2 is classified as Low Risk (recommending routine
+self-monitoring), while a score of 3–4 is classified as Suspicious (recommending timely medical
+evaluation). It is explicitly emphasized that this equal-weighted point system is an educational
+simplification created for programming demonstration and is not a clinically validated diagnostic rule.
+8. SYSTEM REQUIREMENTS
+A major advantage of developing the Skin Lesion Classifier Using C++ as a console-based
+educational prototype is its minimal hardware and software footprint. Because the program operates
+on lightweight integer variables and standard console input/output streams rather than high-resolution
+graphics or deep neural networks, it can be compiled and executed smoothly on virtually any entry-
+level personal computer or laboratory workstation.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+8.1 Hardware Requirements
+ Component                             Minimum Specification for Educational Prototype
+ Computer / Laptop                     Standard desktop PC or notebook workstation capable of running a modern
+                                       operating system.
+ Processor (CPU)                       Intel Core i3 / AMD Ryzen 3 (or any 1.6 GHz x86/ARM processor or higher).
+ Memory (RAM)                          Minimum 2 GB RAM (4 GB or higher recommended for smooth IDE
+                                       operation).
+ Storage Space                         At least 500 MB free disk space for compiler toolchain, IDE, and source files.
+ Input Device                          Standard QWERTY keyboard for entering binary feature values (0 or 1).
+ Display Unit                          Standard monitor or laptop display (1024 × 768 resolution or higher) for console
+                                       text output.
+8.2 Software Requirements
+ Software Layer                        Specification and Purpose
+ Operating System                      Windows 10/11, Ubuntu/Linux distribution, or macOS.
+ C++ Compiler                          GCC (g++), Clang, or Microsoft Visual C++ (MSVC) supporting ISO C++11 or
+                                       later.
+ Development Environment               Visual Studio Code, Code::Blocks, Dev-C++, CLion, or command-line terminal
+                                       editor.
+ Standard Libraries                    Standard C++ Input/Output Stream Library (&lt;iostream&gt;) and standard
+                                       namespace.
+8.3 Adequacy and Future Scaling Considerations
+The specifications listed above are entirely sufficient for the current prototype because the compiled
+executable occupies less than a few hundred kilobytes of disk space, consumes negligible runtime
+memory, and completes arithmetic classification within microseconds. No specialized graphics
+processing units (GPUs), dermatoscopic cameras, or external third-party software packages are
+required for the basic console application. However, should future versions of this project evolve into
+an automated image-based classifier, additional software libraries—such as OpenCV for image
+preprocessing and TensorFlow or PyTorch C++ APIs for neural network inference—along with higher
+RAM and dedicated GPU compute resources would become necessary.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+9. METHODOLOGY
+The development of the Skin Lesion Classifier Using C++ followed a structured, nine-stage software
+engineering methodology tailored for introductory academic projects. This systematic lifecycle
+ensured that every requirement—from conceptual feature selection to final verification—was
+addressed clearly and reproducibly.
+ 1. Requirement Analysis: Defined the educational scope, target users (first-year engineering
+    students and evaluators), and functional requirement to classify four binary lesion features into two
+    clear risk categories.
+ 2. Feature Identification: Selected four foundational visual traits from the dermatological ABCD
+    framework—asymmetry, border irregularity, colour variation, and diameter exceeding 6 mm—and
+    represented each trait as an integer flag (0 or 1).
+ 3. Input Collection: Designed interactive console prompts inside a dedicated class method
+    (getInput()) to guide the user through sequential feature entry using standard cin streams.
+ 4. Input Validation: Established input constraints instructing users to supply binary values (0 for
+    absence, 1 for presence) so that each attribute contributes reliably to the cumulative score.
+ 5. Risk-Score Calculation: Formulated a linear aggregation method (calculateScore()) that
+    adds the four integer attributes to generate an overall score between 0 and 4.
+ 6. Classification: Implemented conditional branching logic inside classify() where a score of 3
+    or greater triggers a Suspicious classification, while scores below 3 yield a Low Risk classification.
+ 7. Result Generation: Formatted the terminal output with clear visual borders, displaying the
+    numerical risk score, classification label, and an educational next-step recommendation.
+ 8. Testing: Executed structured test cases spanning boundary and intermediate input combinations
+    (scores 0, 2, 3, and 4) to verify deterministic behavior.
+ 9. Performance Evaluation: Verified runtime responsiveness, code readability, memory efficiency,
+    and strict adherence to educational disclaimers without fabricating clinical metrics.
+
+
+       1. Requirement                2. Feature              3. Input                  4. Input        5. Risk-Score
+           Analysis                Identification           Collection                Validation        Calculation
+
+
+
+          6. Classification                     7. Result                8. Testing                9. Performance
+                                               Generation                                             Evaluation
+
+
+
+
+                        Figure 9.1: End-to-End Methodology Pipeline for the C++ Classifier Prototype
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+Through this pipeline, the C++ program transforms raw user observations into an encapsulated object
+state, computes an exact arithmetic score, and maps that score through deterministic conditional logic
+into a structured terminal report.
+10. SYSTEM DESIGN AND ARCHITECTURE
+The architectural design of the Skin Lesion Classifier Using C++ follows a modular, layered data-
+flow pattern encapsulated within a single C++ class named SkinLesionClassifier. By
+separating user interaction, internal data storage, mathematical scoring, and decision presentation into
+distinct logical components, the architecture promotes clarity, maintainability, and ease of future
+extension.
+
+
+
+                     USER                              CLASSIFICATION ENGINE
+                                                                                            Data Flow Summary
+                                                                                         • 4 Binary Inputs (0/1)
+             INPUT INTERFACE                               RISK SCORE (0 – 4)            • Encapsulated in Private
+                                                                                           Class Attributes
+                                                                                         • Linear Summation
+          LESION FEATURE DATA                             DECISION MODULE                • Threshold Check (≥ 3)
+                                                                                         • Console Output &amp;
+                                                                                           Advisory Message
+           FEATURE VALIDATION                                   RESULT
+
+                                                          RECOMMENDATION
+
+
+
+                      Figure 10.1: System Architecture and Data Flow of the Skin Lesion Classifier
+
+Component Responsibilities and Data Flow: The User initiates interaction via the Input Interface
+(getInput()), entering four binary flags stored in private Lesion Feature Data members
+(asymmetry, borderIrregularity, colourVariation, and diameter). Following
+Feature Validation, the Classification Engine invokes calculateScore() to derive the integer
+Risk Score. The Decision Module (classify()) evaluates whether the score is at least 3, routing
+control to output the final Result and corresponding Recommendation message to the console.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+11. ALGORITHM AND FLOWCHART
+The computational logic of the Skin Lesion Classifier Using C++ follows a deterministic twelve-step
+algorithm that processes user observations sequentially and produces an unambiguous classification
+outcome.
+11.1 Step-by-Step Algorithm
+ 1. Start: Initialize program execution inside the main() function.
+ 2. Display the system title: Print the formatted application header banner on the console.
+ 3. Read asymmetry value: Prompt the user and store binary input (0 or 1) in asymmetry.
+ 4. Read border irregularity value: Prompt the user and store binary input (0 or 1) in
+    borderIrregularity.
+ 5. Read colour variation value: Prompt the user and store binary input (0 or 1) in
+    colourVariation.
+ 6. Read diameter value: Prompt the user and store binary input (0 or 1) for diameter &gt; 6 mm in
+    diameter.
+ 7. Calculate total risk score: Compute score = asymmetry + borderIrregularity +
+    colourVariation + diameter.
+ 8. Evaluate suspicious threshold: Check if score &gt;= 3; if true, classify the lesion as
+    SUSPICIOUS.
+ 9. Evaluate low-risk branch: Otherwise (when score &lt; 3), classify the lesion as LOW RISK.
+10. Display result: Print the computed risk score (out of 4) and the assigned classification label.
+11. Display recommendation: Output either medical evaluation advice (for Suspicious) or routine
+    monitoring advice (for Low Risk).
+12. Stop: Return 0 to the operating system and terminate execution.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+                                                                    START
+
+                                                       Display Title &amp; Read Inputs (0/1):
+                                             asymmetry, borderIrregularity, colourVariation, diameter
+
+                                                 score = asymmetry + border + colour + diameter
+
+
+                                    YES (True)                                                      NO (False)
+                                                                  score &gt;= 3 ?
+               Display: SUSPICIOUS                                                                          Display: LOW RISK
+            Medical evaluation recommended                                                                Continue regular monitoring
+
+                                                                     STOP
+
+
+
+            Figure 11.1: Program Flowchart Using Standard Process, Input/Output, and Decision Symbols
+Algorithmic Logic: The algorithm employs a single selection structure (score &gt;= 3) after linear
+accumulation, guaranteeing O(1) constant time complexity and deterministic output for all sixteen
+possible binary input combinations.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+12. C++ IMPLEMENTATION
+The complete C++ source code for the educational Skin Lesion Classifier prototype is presented
+below. The implementation demonstrates core Object-Oriented Programming (OOP) principles—
+including a class blueprint (SkinLesionClassifier), encapsulated private data members,
+public member functions, object instantiation in main(), arithmetic aggregation, conditional
+branching, and formatted console output.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report
+ #include &lt;iostream&gt;
+ using namespace std;
+
+ class SkinLesionClassifier
+ {
+ private:
+     int asymmetry;
+     int borderIrregularity;
+     int colourVariation;
+     int diameter;
+
+ public:
+     void getInput()
+     {
+         cout &lt;&lt; &quot;\nEnter Asymmetry (0/1): &quot;;
+         cin &gt;&gt; asymmetry;
+
+              cout &lt;&lt; &quot;Enter Border Irregularity (0/1): &quot;;
+              cin &gt;&gt; borderIrregularity;
+
+              cout &lt;&lt; &quot;Enter Colour Variation (0/1): &quot;;
+              cin &gt;&gt; colourVariation;
+
+              cout &lt;&lt; &quot;Enter Diameter &gt; 6mm (0/1): &quot;;
+              cin &gt;&gt; diameter;
+        }
+
+        int calculateScore()
+        {
+            return asymmetry +
+                   borderIrregularity +
+                   colourVariation +
+                   diameter;
+        }
+
+        void classify()
+        {
+            int score = calculateScore();
+
+              cout &lt;&lt; &quot;\n====================================\n&quot;;
+              cout &lt;&lt; &quot;       SKIN LESION RESULT\n&quot;;
+              cout &lt;&lt; &quot;====================================\n&quot;;
+
+              cout &lt;&lt; &quot;Risk Score : &quot; &lt;&lt; score &lt;&lt; &quot; / 4\n&quot;;
+
+              if (score &gt;= 3)
+              {
+                   cout &lt;&lt; &quot;Classification : SUSPICIOUS\n&quot;;
+                   cout &lt;&lt; &quot;Action : Medical evaluation recommended.\n&quot;;
+              }
+              else
+              {
+                   cout &lt;&lt; &quot;Classification : LOW RISK\n&quot;;
+                   cout &lt;&lt; &quot;Action : Continue regular monitoring.\n&quot;;
+              }
+
+              cout &lt;&lt; &quot;====================================\n&quot;;
+        }
+ };
+
+ int main()
+ {
+     SkinLesionClassifier obj;
+
+        obj.getInput();
+        obj.classify();
+
+        return 0;
+ }
+
+
+
+
+Skin Lesion Classifier Using C++ · Project Report                          Page 17 of 22
+                                        SAMPLE PROGRAM OUTPUT
+
+
+
+
+                                Figure 12.1: Console output for inputs 1, 1, 1 and 1 (Risk Score: 4/4).
+
+
+
+
+       The program adds the four binary inputs and displays a score of 4 out of 4. According to the program&#x27;s
+       educational rule, this result is classified as SUSPICIOUS and recommends medical evaluation.
+
+
+
+
+       Note: This C++ project is an educational prototype only and is not a medical diagnostic tool.
+
+
+
+
+Skin Lesion Classifier Using C++ · Project Report                                                               Page 18 of 22
+13. IMPLEMENTATION EXPLANATION
+The C++ program presented in Section 12 applies foundational Object-Oriented Programming (OOP)
+concepts to organize data and decision logic cleanly. Below is a section-by-section technical
+explanation of how each programming construct operates:
+ 1. Header File (#include &lt;iostream&gt;): Includes the standard Input/Output Stream library,
+    providing access to cout for console display and cin for keyboard input.
+ 2. Namespace (using namespace std;): Imports identifiers from the standard C++
+    namespace so that stream objects can be referenced directly without the std:: prefix.
+ 3. Class Declaration (class SkinLesionClassifier): Defines a user-defined blueprint that
+    encapsulates both the morphological attributes of a skin lesion and the functions that process them.
+ 4. Private Data Members: Four integer variables—asymmetry, borderIrregularity,
+    colourVariation, and diameter—are declared under the private access specifier,
+    enforcing data hiding so external code cannot corrupt feature values directly.
+ 5. Input Function (void getInput()): A public member function that displays clear prompts
+    and reads binary integers (0 or 1) from the user into the four private attributes.
+ 6. Score Calculation Function (int calculateScore()): Computes and returns the arithmetic
+    sum of all four private feature variables, producing an integer risk score between 0 and 4.
+ 7. Classification Function (void classify()): Calls calculateScore() internally to
+    obtain the cumulative score and formats the structured result banner on the terminal.
+ 8. Conditional if-else Statement: Evaluates if (score &gt;= 3). When true, it outputs
+    SUSPICIOUS and advises medical evaluation; otherwise, the else branch outputs LOW RISK
+    and advises regular monitoring.
+ 9. Main Function (int main()): Serves as the mandatory entry point where program execution
+    begins and terminates.
+10. Object Creation (SkinLesionClassifier patient;): Instantiates a concrete object
+    named patient in memory, allocating storage for its four private feature variables.
+11. Function Calls: Invokes patient.getInput() followed by patient.classify() using
+    the dot (.) member-access operator.
+12. Output Generation: Streams bordered status lines to the terminal and returns 0 to indicate normal
+    program completion.
+Through encapsulation and modularity, this OOP design mirrors real-world software engineering
+practices while keeping the implementation transparent for first-year students.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report                                             Page 18 of 21
+14. TESTING AND RESULTS
+Functional black-box testing was conducted on the compiled C++ application to verify that the
+arithmetic scoring routine and conditional classification thresholds execute accurately across
+representative input combinations. Specifically, test cases were selected to evaluate the minimum
+boundary (score 0), the upper threshold of the low-risk category (score 2), the lower threshold of the
+suspicious category (score 3), and the maximum boundary (score 4).
+ Test Case          Asymmetry Border                Colour   Diameter   Risk Score   Classification
+                                                                                     Output
+ Test Case 1        0                 0             0        0          0/4          Low Risk
+ Test Case 2        1                 0             1        0          2/4          Low Risk
+ Test Case 3        1                 1             1        0          3/4          Suspicious
+ Test Case 4        1                 1             1        1          4/4          Suspicious
+Sample Console Output (Test Case 3 Execution)
+  ====================================
+         SKIN LESION CLASSIFIER
+  ====================================
+
+  Enter Asymmetry (0/1): 1
+  Enter Border Irregularity (0/1): 1
+  Enter Colour Variation (0/1): 1
+  Enter Diameter &gt; 6mm (0/1): 0
+
+  ====================================
+         SKIN LESION RESULT
+  ====================================
+  Risk Score : 3 / 4
+  Classification : SUSPICIOUS
+  Action : Medical evaluation recommended.
+  ====================================
+
+Verification Summary: Across all executed test scenarios, the program accurately summed the binary
+feature inputs and transitioned cleanly from Low Risk at a score of 2 to Suspicious at a score of 3.
+These tests confirm that the logical decision rules inside the C++ software behave deterministically as
+specified. Consistent with scientific integrity, these results validate software logic only and make no
+claim regarding clinical or medical diagnostic accuracy.
+15. ADVANTAGES, APPLICATIONS, LIMITATIONS AND FUTURE WORKS
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report                                                Page 19 of 21
+A. Advantages
+The proposed C++ prototype offers several notable engineering and pedagogical advantages. Its clean,
+object-oriented implementation is compact, easy to read, and straightforward to trace line by line.
+Because it uses native C++ integer operations without heavy dependencies, it achieves near-
+instantaneous execution on minimal hardware. Furthermore, its rule-based threshold ensures
+completely consistent, deterministic outputs for identical inputs, giving first-year students a high-
+value educational template that can be easily modified or extended with additional rules.
+B. Applications
+Within academic and exploratory contexts, this software serves as an effective demonstration model
+for introductory Computer Science Engineering laboratory coursework. It is well suited for healthcare
+technology demonstrations illustrating how clinical checklists translate into code, foundational AI/ML
+conceptual workshops introducing feature vectors and threshold classifiers, preliminary screening-
+support workflow studies, and rapid decision-support prototype development.
+C. Limitations
+As an introductory educational prototype, the system carries explicit operational and clinical
+boundaries. It does not analyze actual skin photographs or dermatoscopic images, relying instead on
+four highly simplified binary features entered manually by the user. Consequently, the output depends
+entirely on accurate user observation and does not account for crucial clinical variables such as lesion
+evolution over time, patient age, medical history, or histopathological characteristics. Most
+importantly, the tool is not medically validated and cannot diagnose disease or replace a qualified
+dermatologist.
+D. Future Works
+Future iterations of this project can evolve along multiple technical directions. Integrating computer
+vision libraries would enable direct image-based classification using Convolutional Neural Networks
+(CNNs) trained on larger, clinically curated datasets with data augmentation to improve generalization
+across diverse skin tones and lighting conditions. Deploying the classifier into accessible mobile or
+web applications with cloud hosting, multilingual user interfaces, and Explainable AI (XAI) visual
+saliency maps—followed by rigorous clinical validation—could bridge the gap between academic
+prototypes and real-world decision-support research.
+16. CONCLUSION
+The Skin Lesion Classifier Using C++ project successfully demonstrates how foundational Object-
+Oriented Programming (OOP) principles can be applied to model a structured, feature-based
+preliminary screening checklist. By encapsulating four key morphological indicators—asymmetry,
+border irregularity, colour variation, and diameter exceeding 6 millimeters—inside a dedicated C++
+class, the prototype transforms qualitative visual observations into a deterministic numerical risk score
+ranging from zero to four.
+Skin Lesion Classifier Using C++ — Project Report                                              Page 20 of 21
+Through systematic design, flowchart modeling, implementation, and boundary test-case verification,
+the application proved reliable, fast, and straightforward to operate on standard computing hardware.
+Beyond fulfilling its technical objectives, the project provides strong educational value for first-year
+Computer Science Engineering students by connecting class design, encapsulation, arithmetic
+aggregation, and conditional logic to a meaningful healthcare informatics scenario. While future
+versions can expand into deep-learning image analysis and mobile deployment, this prototype remains
+strictly an academic learning tool, reinforcing that any suspicious skin change must always undergo
+professional medical evaluation by a qualified dermatologist.
+17. REFERENCES
+1. Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S. M., Blau, H. M., &amp; Thrun, S. (2017).
+   “Dermatologist-Level Classification of Skin Cancer with Deep Neural Networks.” Nature, Vol. 542,
+   No. 7639, pp. 115–118.
+2. Tschandl, P., Rosendahl, C., &amp; Kittler, H. (2018). “The HAM10000 Dataset: A Large Collection of
+   Multi-Source Dermatoscopic Images of Common Pigmented Skin Lesions.” Scientific Data, Vol. 5,
+   Article 180161.
+3. Litjens, G., Kooi, T., Bejnordi, B. E., Setio, A. A. A., Ciompi, F., Ghafoorian, M., van der Laak, J. A.
+   W. M., van Ginneken, B., &amp; Sánchez, C. I. (2017). “A Survey on Deep Learning in Medical Image
+   Analysis.” Medical Image Analysis, Vol. 42, pp. 60–88.
+4. He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). “Deep Residual Learning for Image Recognition.”
+   Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 770–
+   778.
+5. Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). “U-Net: Convolutional Networks for Biomedical
+   Image Segmentation.” Medical Image Computing and Computer-Assisted Intervention (MICCAI),
+   Lecture Notes in Computer Science, Vol. 9351, pp. 234–241.
+6. Codella, N. C. F., Gutman, D., Celebi, M. E., Helba, B., Marchetti, M. A., Dusza, S. W., Kalloo, A.,
+   Liopyris, K., Mishra, N., Kittler, H., &amp; Halpern, A. (2018). “Skin Lesion Analysis Toward Melanoma
+   Detection: A Challenge at the 2017 International Symposium on Biomedical Imaging (ISBI).” IEEE
+   International Symposium on Biomedical Imaging, pp. 168–172.
+7. World Health Organization (WHO). Skin Cancer and Melanoma – General Health and Cancer
+   Information. Geneva: World Health Organization Public Health Resources.
+
+
+
+
+Skin Lesion Classifier Using C++ — Project Report                                               Page 21 of 21</pre></details></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>Skin Lesion Classifier Using C++</b><br><small>Academic project showcase · 2025–2026</small></div><small>Educational prototype only · Not for clinical use</small></div></footer>
+<script>
+const menu=document.getElementById('menu'), links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const features=[...document.querySelectorAll('.feature')], scoreEl=document.getElementById('score'), label=document.getElementById('label'), advice=document.getElementById('advice');
+function update(){const score=features.filter(x=>x.checked).length;scoreEl.textContent=score+' / 4';const suspicious=score>=3;label.textContent=suspicious?'SUSPICIOUS':'LOW RISK';label.className='result-pill '+(suspicious?'suspicious':'low');advice.textContent=suspicious?'The report’s educational rule suggests seeking medical evaluation for scores from 3 to 4. This program label is not a diagnosis.':'The report’s educational rule suggests routine monitoring for scores from 0 to 2. This is not a medical recommendation.'}
+features.forEach(x=>x.addEventListener('change',update));document.getElementById('reset').addEventListener('click',()=>{features.forEach(x=>x.checked=false);update()});
+</script>
+</body></html>
